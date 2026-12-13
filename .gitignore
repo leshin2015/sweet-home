@@ -1,0 +1,6 @@
+# Chỉ public trang web; mã dựng Blender, ảnh render gốc và file .blend giữ trên máy
+/*
+!/web/
+!/.github/
+!/.gitignore
+!/README.md

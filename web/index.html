@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhà phố nhiệt đới 5×22</title>
+<meta name="claude:search" content="Trang giới thiệu ý tưởng một căn nhà phố nhiệt đới trên lô đất 5×22m, dựng 3D bằng Blender. Người xem xoay mô hình 3D tương tác, chọn từng tầng để cắt tường nhìn vào trong, đổi ngày và tối, rồi lướt ảnh phối cảnh kiểu nhà búp bê buổi tối, mặt tiền, mặt cắt dọc, mặt bằng từng tầng và danh sách phòng. Tông màu ấm: trắng ngà, gỗ, đất nung, xanh rêu. Giống một bộ hồ sơ concept kiến trúc nhà ống.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ede2,#17120e);--ink:light-dark(#2a1f17,#f1e8db);--mute:light-dark(#6e5d4f,#bfae9c);
+--clay:light-dark(#b9532b,#e07a4f);--moss:light-dark(#3c4a2d,#2a3520);--moss-ink:#efe8da;--card:light-dark(#ebe1d2,#221a14);--line:light-dark(#d8cab6,#3a2e25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:20px}
+.hero figure{margin:0;border-radius:14px;overflow:hidden;background:#0c1018}
+.shot{cursor:zoom-in}
+.v3d{position:relative;height:clamp(420px,72vh,780px);border-radius:14px;overflow:hidden;background:#bfd4e6;touch-action:none}
+.v3d canvas{display:block;width:100%;height:100%}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;color:#2a1f17;font-weight:500;padding:24px;text-align:center;pointer-events:none}
+.vmsg[hidden]{display:none}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:#fffaf2e6;border-radius:999px;padding:4px;pointer-events:auto;box-shadow:0 2px 10px #0002}
+.seg button{border:0;color:#2a1f17;padding:0 14px;font-size:15px}
+.seg button[aria-pressed=true]{background:#b9532b;color:#fff}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:20px}
+.figs div{padding:14px 12px 4px 0}
+.figs b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.1;font-weight:800}
+.figs span{color:var(--mute);font-size:14px}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .top{grid-template-columns:1fr}}
+.night{background:var(--moss);color:var(--moss-ink)}
+.night .lead{color:#c9c2ad}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:20px;scrollbar-width:thin}
+.rail figure{flex:0 0 min(86%,900px);scroll-snap-align:start;margin:0}
+.rail img{border-radius:12px}
+figcaption{font-size:14px;margin-top:8px;opacity:.85}
+.nav{display:flex;gap:8px;margin-top:12px}
+button{font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,.shot:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.floors{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;margin-top:20px;align-items:start}
+@media(max-width:860px){.floors{grid-template-columns:1fr}}
+.floors img{border-radius:10px;border:1px solid var(--line)}
+.lv{border-top:1px solid var(--line);padding:14px 0}
+.lv:first-child{border-top:0;padding-top:0}
+.lv h3{color:var(--clay)}
+.lv p{margin:0;color:var(--mute);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flow span{background:var(--card);border-radius:6px;padding:3px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.grid figure{margin:0}
+.grid img{border-radius:10px}
+.grid .wide{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.why div{border-top:3px solid var(--clay);padding-top:12px}
+.why p{font-size:15px;color:var(--mute);margin:0}
+.palette{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.palette i{display:flex;align-items:flex-end;width:118px;height:76px;border-radius:8px;padding:8px;font-style:normal;font-size:13px;color:#fff;text-shadow:0 1px 2px #0006}
+.next{background:var(--clay);color:#fff8f0}
+.next ol{margin:8px 0 0;padding-left:22px;max-width:70ch}
+.next li{margin-bottom:6px}
+.note{font-size:13px;opacity:.85;margin-top:16px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#000d}
+dialog img{max-height:86vh;width:auto;border-radius:8px}
+dialog p{color:#eee;font-size:14px;margin:8px 0 0}
+dialog button{position:absolute;top:8px;right:8px;background:#000a;color:#fff;border-color:#fff8}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Nhà phố nhiệt đới trên lô 5×22m</h1>
+        <p class="lead">Sân xe phía trước, khe thoáng chạy dọc nhà, giếng trời ở giữa và cây thông phía sau. Mô hình 3D dựng trong Blender, xoay xem trực tiếp bên dưới. Tầng 1 đã có nội thất.</p>
+      </div>
+    </div>
+    <div class="v3d" id="v3d">
+      <p id="v3d-msg" class="vmsg">Đang tải mô hình…</p>
+      <div class="vbar" role="toolbar" aria-label="Điều khiển mô hình 3D">
+        <div class="seg">
+          <button data-lv="all" aria-pressed="true">Cả nhà</button>
+          <button data-lv="L1" aria-pressed="false">Tầng 1</button>
+          <button data-lv="L2" aria-pressed="false">Tầng 2</button>
+          <button data-lv="L3" aria-pressed="false">Tầng 3</button>
+          <button data-lv="Roof" aria-pressed="false">Sân thượng</button>
+        </div>
+        <div class="seg">
+          <button id="v-night" aria-pressed="false">Buổi tối</button>
+          <button id="v-nb" aria-pressed="false">Nhà bên cạnh</button>
+          <button id="v-reset" aria-label="Về góc nhìn ban đầu">↺</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Kéo để xoay · cuộn hoặc chụm hai ngón để phóng to · chuột phải hoặc kéo hai ngón để dời. Chọn một tầng để cắt tường nhìn vào trong.</p>
+    <div class="figs">
+      <div><b>5 × 22 m</b><span>lô đất, mặt tiền Đông Nam</span></div>
+      <div><b>3 tầng + tum</b><span>cao khoảng 14 m tới nóc</span></div>
+      <div><b>4 × 20 m</b><span>sàn tầng 2–3, khoảng 80 m² mỗi sàn</span></div>
+      <div><b>3 người</b><span>hai vợ chồng dev và bé trai 3 tuổi</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band night" id="tang-1">
+  <div class="wrap">
+    <h2>Tầng 1 lúc lên đèn</h2>
+    <p class="lead">Phòng khách sàn gỗ rộng 3,6 × 5,8 m. Xe máy và xe đạp để ngoài sân cạnh ô tô. Bếp tủ xanh rêu nhìn thẳng ra cây thông.</p>
+    <div class="rail" id="rail">
+      <figure><img class="shot" tabindex="0" src="img/doll-overview.jpg" alt="Tầng 1 nhìn từ trên cao buổi tối, tường cắt thấp" loading="lazy" width="1600" height="900"><figcaption>Toàn cảnh tầng 1 buổi tối, render trong Blender</figcaption></figure>
+      <figure><img class="shot" tabindex="0" src="img/doll-front.jpg" alt="Sân xe và phòng khách nhìn chéo từ trên" loading="lazy" width="1600" height="900"><figcaption>Sân xe, phòng khách, cầu thang lam gỗ</figcaption></figure>
+      <figure><img class="shot" tabindex="0" src="img/doll-back.jpg" alt="Bếp, bàn ăn và vườn sau nhìn chéo từ trên" loading="lazy" width="1600" height="900"><figcaption>Bếp, bàn ăn 4 ghế mây, WC, vườn sau có ghế gỗ</figcaption></figure>
+      <figure><img class="shot" tabindex="0" src="img/living.jpg" alt="Bên trong phòng khách nhìn về cầu thang và giếng trời" loading="lazy" width="1600" height="1000"><figcaption>Đứng ở cửa nhìn vào: sofa dựa cửa sổ khe thoáng, giếng trời phía sau</figcaption></figure>
+    </div>
+    <div class="nav"><button id="prev" aria-label="Ảnh trước">←</button><button id="next" aria-label="Ảnh sau">→</button></div>
+  </div>
+</section>
+
+<section class="band" id="mat-bang">
+  <div class="wrap">
+    <h2>Mỗi tầng một nhịp: phòng ở hai đầu, thang và giếng trời ở giữa</h2>
+    <div class="floors">
+      <figure style="margin:0"><img class="shot" tabindex="0" src="img/plans.jpg" alt="Mặt bằng tầng 1, 2, 3 và sân thượng, đường phố bên trái" loading="lazy" width="1800" height="2520"><figcaption>Mặt bằng cắt ở cao độ 1,5 m, đường phố nằm bên trái</figcaption></figure>
+      <div id="levels"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hinh-khoi" style="padding-top:0">
+  <div class="wrap">
+    <h2>Hình khối và mặt tiền</h2>
+    <div class="grid">
+      <figure><img class="shot" tabindex="0" src="img/facade.jpg" alt="Mặt tiền nhìn từ đường" loading="lazy" width="1600" height="1000"><figcaption>Mặt tiền: ban công phòng con, màn gạch thông gió tầng 3</figcaption></figure>
+      <figure><img class="shot" tabindex="0" src="img/aerial.jpg" alt="Phối cảnh trên cao" loading="lazy" width="1600" height="1000"><figcaption>Trên cao: vườn sân thượng, tum mái ngói, khe thoáng bên phải</figcaption></figure>
+      <figure class="wide"><img class="shot" tabindex="0" src="img/section.jpg" alt="Mặt cắt dọc nhà" loading="lazy" width="1800" height="1050"><figcaption>Mặt cắt dọc: thang chữ U và giếng trời xuyên 3 tầng lên mái kính</figcaption></figure>
+      <figure><img class="shot" tabindex="0" src="img/back.jpg" alt="Mặt sau nhà và cây thông" loading="lazy" width="1600" height="1000"><figcaption>Phía sau: kính lớn và lam gỗ nhìn ra cây thông</figcaption></figure>
+      <figure><img class="shot" tabindex="0" src="img/workspace.jpg" alt="Phòng làm việc tầng 3" loading="lazy" width="1600" height="1000"><figcaption>Phòng làm việc tầng 3: bàn đôi dọc cửa sổ, kệ sách kín tường</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Vì sao chọn như vậy</h2>
+    <div class="why" id="why"></div>
+    <div class="palette" id="palette"></div>
+  </div>
+</section>
+
+<section class="band next">
+  <div class="wrap">
+    <h2>Bước tiếp theo</h2>
+    <ol>
+      <li>Bày nội thất tầng 2: phòng con, góc chơi cạnh giếng trời, phòng master.</li>
+      <li>Bày nội thất tầng 3 và tum: phòng khách ngủ, góc đọc sách, phòng làm việc, phòng thờ, vườn mái.</li>
+      <li>Thay các món nổi bật (sofa, ghế, đèn, cây) bằng mẫu 3D chân thực hơn.</li>
+      <li>Kiểm tra lại với quy hoạch Đà Nẵng của lô này: khoảng lùi, phần đua ra che sân xe, chiều cao tối đa.</li>
+    </ol>
+    <p class="note">Bản ý tưởng để trao đổi, không phải hồ sơ xin phép xây dựng. Nội thất, cây và xe là khối tượng trưng để thấy tỷ lệ.</p>
+  </div>
+</section>
+
+<dialog id="dlg"><button id="close" aria-label="Đóng">✕</button><img id="big" alt=""><p id="cap"></p></dialog>
+
+<script>
+{
+const levels=[
+  ["Tầng 1","Sống chung, cao 3,6 m",["Sân ô tô + 2 xe máy + xe đạp","Phòng khách 3,6 × 5,8 m","Thang + giếng trời có cây","WC","Bếp + ăn nhìn ra cây thông"]],
+  ["Tầng 2","Ngủ, cao 3,3 m",["Ban công lan can an toàn","Phòng con","Góc chơi cạnh giếng trời","Thang","Master có WC, nhìn ra cây"]],
+  ["Tầng 3","Làm việc và khách",["Lô gia sau gạch thông gió","Phòng ngủ khách + WC","Góc đọc sách","Thang","Phòng làm việc 2 người"]],
+  ["Sân thượng + tum","Vườn và phơi",["Vườn mái sàn gỗ","Phòng thờ nhỏ","Thang dưới mái kính","Giặt phơi có mái lấy sáng"]]
+];
+document.getElementById("levels").innerHTML=levels.map(([t,s,r])=>`<div class="lv"><h3>${t}</h3><p>${s} · từ ngoài vào trong</p><div class="flow">${r.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
+
+const why=[
+  ["Khe thoáng 1 m bên Đông Bắc","Chạy dọc suốt nhà, từ tầng 1 lên trời. Mọi phòng đều có cửa sổ đón nắng sáng dịu. Bên Tây Nam là tường đặc để chắn nắng chiều."],
+  ["Giếng trời đi cùng cầu thang","Nhà sâu 15–20 m nên vùng giữa dễ tối. Mái kính trên thang đưa ánh sáng xuống tới bồn cây ở tầng 1."],
+  ["Phòng yên tĩnh ở phía sau","Phòng master và phòng làm việc nhìn ra cây thông, xa tiếng ồn đường phố, màn hình cũng không bị chói nắng sáng."],
+  ["Sân trước 5 m có mái che","Các tầng trên đua ra che sân, ô tô đỗ trong bóng mát, xe máy và xe đạp để bên cạnh."],
+  ["Mặt tiền ấm và kín đáo","Gạch thông gió đất nung, lam gỗ và cây ở ban công vừa giữ riêng tư vừa đón gió."],
+  ["Mái bằng + tum mái dốc","Có vườn và chỗ phơi trên mái. Tum lợp ngói nhẹ để chống nóng và chịu được mùa bão."]
+];
+document.getElementById("why").innerHTML=why.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+const pal=[["Trắng ngà","#ece0cc"],["Gỗ ấm","#9c6a3e"],["Đất nung","#b65e3a"],["Xanh rêu","#3c4a2d"],["Mây tre","#b8895a"],["Cây xanh","#4f7a34"]];
+document.getElementById("palette").innerHTML=pal.map(([n,c])=>`<i style="background:${c}">${n}</i>`).join("");
+
+const rail=document.getElementById("rail");
+const step=d=>{const f=rail.querySelector("figure");rail.scrollBy({left:d*(f.getBoundingClientRect().width+16),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+
+const dlg=document.getElementById("dlg"),big=document.getElementById("big"),cap=document.getElementById("cap");
+const open=img=>{big.src=img.src;big.alt=img.alt;cap.textContent=img.closest("figure")?.querySelector("figcaption")?.textContent||img.alt;dlg.showModal()};
+document.querySelectorAll(".shot").forEach(img=>{
+  img.addEventListener("click",()=>open(img));
+  img.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(img)}});
+});
+document.getElementById("close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+<script>
+// nếu sau 20 giây trình xem 3D chưa khởi động được thì báo, thay vì treo chữ "Đang tải"
+setTimeout(() => { if (!window.__v3d) { const m = document.getElementById('v3d-msg'); m.hidden = false; m.textContent = 'Trình duyệt chưa tải được thư viện 3D. Kiểm tra mạng rồi tải lại trang; các ảnh render bên dưới vẫn xem được.'; } }, 20000);
+</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
